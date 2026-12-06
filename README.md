@@ -1,5 +1,10 @@
 # spx-omarchy: Omarchy on the Surface Pro X
 
+[![Agent Skills](https://img.shields.io/badge/Agent%20Skills-Claude%20%7C%20Cursor%20%7C%20Codex-black?style=flat-square&logo=anthropic)](https://github.com/zankkas/spx-omarchy#fast-path-hand-it-to-your-agent)
+[![Surface Pro X](https://img.shields.io/badge/Surface%20Pro%20X-SQ1%20Validated-0078D4?style=flat-square)](https://github.com/zankkas/spx-omarchy#verified-on--hardware-matrix)
+[![Tests](https://github.com/zankkas/spx-omarchy/actions/workflows/ci.yml/badge.svg)](https://github.com/zankkas/spx-omarchy/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue?style=flat-square)](LICENSE)
+
 Scripted, reproducible **Omarchy (Hyprland + Wayland) for the Surface Pro X**
 (validated on SQ1; SQ2 untested, community reports welcome). An installer that
 stops rather than guesses, 55+ regression tests, and an agent skill that drives

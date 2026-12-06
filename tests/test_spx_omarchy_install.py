@@ -292,11 +292,14 @@ class DryRunTests(unittest.TestCase):
         id_tool = bin_dir / "id"
         id_tool.write_text("#!/bin/sh\nprintf '0\\n'\n", encoding="utf-8")
         id_tool.chmod(0o755)
+        sha256sum_bin = shutil.which("sha256sum")
         shasum = shutil.which("shasum")
-        self.assertIsNotNone(shasum, "macOS shasum is needed for the test fixture")
+        self.assertTrue(sha256sum_bin or shasum, "sha256sum or shasum is needed for the test fixture")
         sha_tool = bin_dir / "sha256sum"
-        sha_tool.write_text(
-            f"#!/bin/sh\nexec {shasum} -a 256 \"$@\"\n", encoding="utf-8")
+        if sha256sum_bin:
+            sha_tool.write_text(f"#!/bin/sh\nexec {sha256sum_bin} \"$@\"\n", encoding="utf-8")
+        else:
+            sha_tool.write_text(f"#!/bin/sh\nexec {shasum} -a 256 \"$@\"\n", encoding="utf-8")
         sha_tool.chmod(0o755)
         env = dict(os.environ)
         env["PATH"] = os.pathsep.join((str(bin_dir), env.get("PATH", "")))
@@ -578,16 +581,22 @@ class UpdatePathTests(unittest.TestCase):
     def test_channel_reader_reports_missing_pacman_conf_cleanly(self):
         reader = SOURCE.parent / "spxo-channel"
         conf = self._fixture("[omarchy]\nServer = https://pkgs.omarchy.org/stable/aarch64\n\n")
+        restricted_bin = Path(tempfile.mkdtemp(prefix="spxo-no-pacman-conf-"))
         try:
+            for tool in ("awk", "sed"):
+                real_tool = shutil.which(tool)
+                if real_tool:
+                    (restricted_bin / tool).symlink_to(real_tool)
             out = subprocess.run(
-                ["bash", str(reader), "--pacman-conf", str(conf)],
-                env={"PATH": "/usr/bin:/bin"},
+                [shutil.which("bash") or "bash", str(reader), "--pacman-conf", str(conf)],
+                env={"PATH": str(restricted_bin)},
                 capture_output=True, text=True, timeout=60,
             )
             self.assertEqual(out.returncode, 1)
             self.assertIn("pacman-conf is missing", out.stderr)
         finally:
             conf.unlink()
+            shutil.rmtree(restricted_bin)
 
     def test_channel_reader_flags_a_missing_omarchy_stanza(self):
         reader = SOURCE.parent / "spxo-channel"

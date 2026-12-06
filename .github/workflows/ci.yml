@@ -15,7 +15,7 @@ jobs:
       image: archlinux:latest
     steps:
       - uses: actions/checkout@v4
-      - name: install python and bash
-        run: pacman -Syu --noconfirm python bash
+      - name: install python, bash, and diffutils
+        run: pacman -Syu --noconfirm python bash diffutils
       - name: run regression suite
         run: python3 -m unittest discover -s tests -v
