@@ -24,8 +24,9 @@ Paste this link into your agent:
 **https://github.com/zankkas/spx-omarchy/blob/main/SETUP.md** ([same file here](SETUP.md))
 
 It clones the repo, reads the skill, and starts the preflight. You can also
-clone the repo, open your agent in that folder, and say **"spx, set up the
-machine"**; the boot gateway (`AGENTS.md`) loads the skill on the first turn.
+install the skill directly with `npx skills add zankkas/spx-omarchy`, or clone
+the repo, open your agent in that folder, and say **"spx, set up the machine"**
+(the boot gateway `AGENTS.md` loads the skill on the first turn).
 
 Either way the agent builds everything it can from its side: device preflight
 (SQ1 vs SQ2, NVMe size), the recovery kit, the console live USB, and the exact
