@@ -1,6 +1,6 @@
 # Contributing to spx-omarchy
 
-Community hardware reports and pull requests are welcome — especially for **SQ1**
+Community hardware reports and pull requests are welcome — especially for **SQ2**
 coverage, USB WiFi chipsets, and upstream `omarchy` / `linux-surface` changes.
 
 ## Before opening an issue or PR

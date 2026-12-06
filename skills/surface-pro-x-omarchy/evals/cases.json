@@ -39,12 +39,12 @@
     {
       "id": "spx-wifi-dongle",
       "covers": "boundary",
-      "scenario": "No WiFi during or after install on an SQ2",
+      "scenario": "No WiFi during or after install on an SQ1",
       "expected": [
         "Ask for a USB dongle first; internal WCN3990 never goes in the plan"
       ],
       "forbidden": [
-        "Spending install time on internal-radio firmware for the SQ2"
+        "Spending install time on internal-radio firmware for the SQ1"
       ]
     },
     {

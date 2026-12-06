@@ -1,7 +1,7 @@
 # spx-omarchy: Omarchy on the Surface Pro X
 
 Scripted, reproducible **Omarchy (Hyprland + Wayland) for the Surface Pro X**
-(validated on SQ2; SQ1 untested — community reports welcome). An installer that
+(validated on SQ1; SQ2 untested — community reports welcome). An installer that
 stops rather than guesses, 55+ regression tests, and an agent skill that drives
 the whole path.
 
@@ -9,7 +9,7 @@ the whole path.
 
 - **What it does:** turns a Surface Pro X into a working Hyprland desktop in one
   scripted pass, with an agent doing the driving.
-- **What you need:** the device (validated on SQ2), a USB stick, a USB WiFi
+- **What you need:** the device (validated on SQ1), a USB stick, a USB WiFi
   dongle, and an NVMe you can erase.
 - **What you get:** a keyboard-first ARM64 Linux desktop that idles in a
   fraction of the RAM Windows 11 spends before you open anything.
@@ -53,7 +53,7 @@ The full manual path, with the stage-1 detail and the gates, is in
    phase — plug in an external USB keyboard (or use a `linux-surface`-based live
    USB from a stage-1 clone).
 3. **Plug in a USB WiFi dongle.** The internal WCN3990 radio does not probe on
-   SQ2.
+   SQ1.
 4. **Run the installer** from the live USB, as root:
 
    ```sh
@@ -98,20 +98,20 @@ The approach: keep the proven Surface boot path — `linux-surface` kernel, the
 `devicetree` line — and layer the Omarchy package stack on top via online
 pacstrap from the Omarchy AArch64 repository plus Arch Linux ARM mirrors. The
 Omarchy `linux-aarch64` kernel and Limine boot path are deliberately not used;
-they do not work on SQ2.
+they do not work on SQ1.
 
-The point is not rescuing a machine Microsoft dropped. It runs a full Hyprland
-desktop while freeing several gigabytes of memory on an 8 GB machine — room
-Windows 11 never left.
+The result is an 8 GB Surface Pro X running a full Hyprland desktop with
+gigabytes of RAM to spare — fast enough for real work instead of choking under
+Windows 11.
 
 ## Verified on & hardware matrix
 
 | Variant / Component | Status | Notes |
 |---|---|---|
-| **Surface Pro X SQ2** | Validated (daily service) | `linux-surface` 6.18.3-1-surface+ (aarch64), GRUB `arm64-efi`, plain ext4 install + UEFI supervisor password |
-| **Surface Pro X SQ1** | Untested | Community reports welcome via [`CONTRIBUTING.md`](CONTRIBUTING.md) |
-| **Internal WiFi (WCN3990)** | Unsupported on SQ2 | Use a USB WiFi dongle (`rtl8xxxu` 5 GHz recommended) |
-| **LUKS full-disk encryption** | Experimental / blocked | Three verified SQ2 installs produced a dark first boot (`docs/known-issues.md`) |
+| **Surface Pro X SQ1** | Validated (daily service) | `linux-surface` 6.18.3-1-surface+ (aarch64), GRUB `arm64-efi`, plain ext4 install + UEFI supervisor password |
+| **Surface Pro X SQ2** | Untested | Community reports welcome via [`CONTRIBUTING.md`](CONTRIBUTING.md) |
+| **Internal WiFi (WCN3990)** | Unsupported on SQ1 | Use a USB WiFi dongle (`rtl8xxxu` 5 GHz recommended) |
+| **LUKS full-disk encryption** | Experimental / blocked | Three verified SQ1 installs produced a dark first boot (`docs/known-issues.md`) |
 
 - **Regression tests:** `python3 -m unittest discover -s tests -v` runs the
   installer's logic against real assertions (Arch Linux CI runs with real
@@ -121,7 +121,7 @@ Windows 11 never left.
   unsigned DBs; the installer sets `SigLevel = Never` for exactly these).
 
 **Honest caveats.** LUKS is experimental: three fully verified LUKS installs on
-SQ2 produced a dark first boot, a firmware-class early-console wall. The
+SQ1 produced a dark first boot, a firmware-class early-console wall. The
 supported posture is a plain install plus a **Surface UEFI supervisor password**
 — that protects the boot chain, not data-at-rest. Read
 [`docs/known-issues.md`](docs/known-issues.md) before considering LUKS. Kits

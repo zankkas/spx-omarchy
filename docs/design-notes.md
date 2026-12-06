@@ -3,7 +3,7 @@
 ## Why not the upstream Omarchy path
 
 Upstream Omarchy (n1x) ships aarch64 package lists but boots via its own
-`linux-aarch64` kernel + Limine/UKI path. On SQ2 that kernel cannot drive the
+`linux-aarch64` kernel + Limine/UKI path. On SQ1 that kernel cannot drive the
 Type Cover and the Limine path is unproven for the Surface boot chain. The
 proven stack on this device is linux-surface + sc8180x DTB + QCOM firmware +
 GRUB arm64-efi. This installer keeps that chain and takes only Omarchy's

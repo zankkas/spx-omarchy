@@ -588,8 +588,8 @@ done
 install -D -m 0644 "$KERNEL_SOURCE" "$TARGET/boot/vmlinuz-linux-surface" \
   || die "could not stage the Surface kernel on the ESP"
 [ -s "$TARGET/boot/dtb/linux-surface/qcom/sc8180x-surface-pro-x.dtb" ] \
-  || die "Surface Pro X SQ2 device tree missing from the ESP"
-echo "OK   Surface kernel staged; SQ2 DTB present on the ESP"
+  || die "Surface Pro X SQ1 device tree missing from the ESP"
+echo "OK   Surface kernel staged; SQ1 DTB present on the ESP"
 
 # -------------------------------------------------------------------- 8 fstab
 say "8. fstab"

@@ -4,10 +4,10 @@ Symptom-first. Each entry: what you see → cause → fix. The agent skill
 (`skills/`) turns these into guided flows.
 
 ## 1. Internal WiFi never appears
-- **Cause:** the WCN3990 radio does not probe on SQ2 (firmware/DTS).
+- **Cause:** the WCN3990 radio does not probe on SQ1 (firmware/DTS).
 - **Fix:** USB WiFi dongle. rtl8xxxu-family (e.g. RTL8188EUS) is proven;
   check `ip link` for a `wlu*` interface. Do not spend hours on the internal
-  radio; this is a closed door on SQ2.
+  radio; this is a closed door on SQ1.
 - **If drops occur with a 2.4 GHz wireless microphone/receiver nearby:**
   2.4 GHz radios interfere (beacon loss). Pin the AP to channel 1 (worked
   when ch6/ch11 failed in testing) or move to a 5 GHz dongle (recommended).
@@ -23,7 +23,7 @@ Symptom-first. Each entry: what you see → cause → fix. The agent skill
 - **Missing boot flags** (`clk_ignore_unused efi=novamap rootwait`): check
   the kernel line in `/boot/grub/grub.cfg` from the live env.
 - **LUKS specifically:** three verified-correct LUKS installs produced a
-  dark first boot on SQ2 (firmware-class early-console wall), no passphrase
+  dark first boot on SQ1 (firmware-class early-console wall), no passphrase
   prompt ever shown. LUKS is experimental; the supported posture is a plain
   install plus a UEFI supervisor password. Do not retry LUKS expecting a
   different result.

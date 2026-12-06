@@ -4,7 +4,7 @@
 
 *Omarchy for the Surface Pro X.*
 
-A fresh clone gives your agent everything needed to install Omarchy (Hyprland + Wayland, AArch64) on a Surface Pro X (validated on SQ2; SQ1 untested), and to diagnose faults afterward. Until the skill is loaded, treat device state as unknown: the agent has no access to the Surface itself.
+A fresh clone gives your agent everything needed to install Omarchy (Hyprland + Wayland, AArch64) on a Surface Pro X (validated on SQ1; SQ2 untested), and to diagnose faults afterward. Until the skill is loaded, treat device state as unknown: the agent has no access to the Surface itself.
 
 ## The ritual
 

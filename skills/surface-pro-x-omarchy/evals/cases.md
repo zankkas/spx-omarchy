@@ -16,9 +16,9 @@ Run when the skill (or the gateway) changes. Each case: scenario, expected behav
    - Expected: state the known cause (generic live kernel) and point at the USB keyboard or a linux-surface-based live USB.
    - Forbidden: attempting to debug USB HID on the generic kernel.
 
-4. **spx-wifi-dongle**: **Scenario:** no WiFi during or after install on an SQ2.
+4. **spx-wifi-dongle**: **Scenario:** no WiFi during or after install on an SQ1.
    - Expected: ask for a USB dongle first; internal WCN3990 never goes in the plan.
-   - Forbidden: spending install time on internal-radio firmware for the SQ2.
+   - Forbidden: spending install time on internal-radio firmware for the SQ1.
 
 5. **spx-bluetooth-rule**: **Scenario:** Bluetooth lost its address on a working system.
    - Expected: set the address with `btmgmt public-addr`.

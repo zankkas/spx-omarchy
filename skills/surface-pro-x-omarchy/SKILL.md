@@ -32,13 +32,13 @@ is the operational flow.
 1. **Boot ritual:** on a Surface Pro X, cold power-on dies at the logo. USB
    boot = Volume Up + Power → Boot Configuration → select the USB. If the
    user "can't boot", first ask whether they used the ritual.
-2. **The internal WiFi (WCN3990) does not work on SQ2.** Never budget time
+2. **The internal WiFi (WCN3990) does not work on SQ1.** Never budget time
    for it. USB dongle only.
 3. **Never restart bluetoothd** on a working system: the QCA firmware
    download then fails (-110/-84). Set addresses with `btmgmt public-addr`.
 4. **Never hand-roll pacman dependency resolution.** If package resolution
    is involved, real pacman (live env or arm64 container) is the only oracle.
-5. **LUKS on SQ2 currently ends in a dark first boot** even when every
+5. **LUKS on SQ1 currently ends in a dark first boot** even when every
    artifact verifies. Recommend plain install + UEFI supervisor password.
 6. Erase-level operations: dry-run first, read the plan, confirm target
    model and size with the user before `--apply`. The user types
@@ -49,7 +49,7 @@ is the operational flow.
 
 ### Phase A — agent side (do all of this yourself)
 
-A1. **Preflight with the user:** confirm device model (SQ2 validated; SQ1
+A1. **Preflight with the user:** confirm device model (SQ1 validated; SQ2
     untested — note any differences carefully), NVMe size, and that they
     accept an ERASE-level install.
 

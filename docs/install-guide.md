@@ -111,7 +111,7 @@ The live env needs:
 ## 3. Network
 
 Plug in a USB WiFi dongle (rtl8xxxu family is proven). The internal WCN3990
-does not probe on SQ2. Verify reachability of both repos:
+does not probe on SQ1. Verify reachability of both repos:
 
 - `https://pkgs.omarchy.org/<channel>/aarch64` (Omarchy, unsigned DB;
   `channel` = `stable` by default, see `SPXO_CHANNEL` below)

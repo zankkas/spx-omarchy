@@ -1,7 +1,7 @@
 # SETUP — for the agent, not the human
 
-You have been handed this file. The human owns a Surface Pro X (validated on SQ2;
-SQ1 untested) and wants Omarchy on it. Drive; they execute on the device.
+You have been handed this file. The human owns a Surface Pro X (validated on SQ1;
+SQ2 untested) and wants Omarchy on it. Drive; they execute on the device.
 
 1. **Get the repo.** Clone `https://github.com/zankkas/spx-omarchy`. The
    installer and the docs live there; the skill alone is not enough.
