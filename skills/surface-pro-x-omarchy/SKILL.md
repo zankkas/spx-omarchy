@@ -13,12 +13,12 @@ You are the agent the user handed this skill to. Your job: take them from
 zero to a working Omarchy install on their Surface Pro X, and diagnose any
 fault along the way.
 
-**Division of labor — know your lane.** You build everything that can be
+**Division of labor (know your lane).** You build everything that can be
 built from your side: the recovery kit, the console live USB image, the
 package cache, the exact command sequences. The user performs every step
 that physically happens on the Surface itself: the boot ritual, running the
 installer at the console, first login. Once the machine reboots into the USB,
-you have NO access to it — do not pretend to run commands there. When the
+you have NO access to it; do not pretend to run commands there. When the
 user reports back a symptom, work the decision trees below with them.
 
 Locate the repo first: this skill ships inside the `spx-omarchy` repo, and
@@ -42,15 +42,15 @@ is the operational flow.
    artifact verifies. Recommend plain install + UEFI supervisor password.
 6. Erase-level operations: dry-run first, read the plan, confirm target
    model and size with the user before `--apply`. The user types
-   `ERASE <target>` themselves — never ask them to paste a command you
+   `ERASE <target>` themselves; never ask them to paste a command you
    wrote that erases a disk without them having read the full plan.
 
 ## Install walkthrough (agent builds, user executes)
 
-### Phase A — agent side (do all of this yourself)
+### Phase A: agent side (do all of this yourself)
 
 A1. **Preflight with the user:** confirm device model (SQ1 validated; SQ2
-    untested — note any differences carefully), NVMe size, and that they
+    untested; note any differences carefully), NVMe size, and that they
     accept an ERASE-level install.
 
 A2. **Build the recovery kit** (`installer/spxo-prep`, on your host):
@@ -64,7 +64,7 @@ A3. **Build the console live USB** (`installer/spxo-iso-rebuild`, on your
     host): downloads the upstream Omarchy aarch64 ISO, flips the default
     GRUB entry to the n1x-recovery root console (`omarchy.n1x_recovery=1`),
     repacks with the original El Torito boot config, and verifies. The
-    result boots to a root console on tty1 — no installer TUI. IMPORTANT
+    result boots to a root console on tty1 with no installer TUI. IMPORTANT
     caveat to state up front: the live session's kernel is the generic
     Omarchy one, so the Type Cover keyboard will be DEAD in the live phase;
     the user needs a USB keyboard (or a linux-surface-based live USB from a
@@ -81,7 +81,7 @@ A4. **Hand over a single command sheet.** The user's on-device sequence,
     4. mount the kit: `mkdir -p /run/usb && mount /dev/<usb-part> /run/usb`
        (the kit can ride on a second partition of the same stick or a second
        stick)
-    5. dry run: `bash /run/usb/kit/spx-omarchy-install` — have the user
+    5. dry run: `bash /run/usb/kit/spx-omarchy-install`; have the user
        read the plan back to you; you check it against expectations (target
        disk model/size, package counts, repos)
     6. apply: `bash /run/usb/kit/spx-omarchy-install --apply` and the user
@@ -94,7 +94,7 @@ A5. **Stand by.** The user walks the sheet; you do not touch the machine.
     When they report back (plan output, errors, symptoms), diagnose per the
     trees below.
 
-### Phase B — user side (theirs, not yours)
+### Phase B: user side (theirs, not yours)
 
 Everything in A4's sheet. Your involvement: reading outputs back, confirming
 each step before they fire it, catching wrong-device mistakes BEFORE `dd`

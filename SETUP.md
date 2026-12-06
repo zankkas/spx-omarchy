@@ -1,4 +1,4 @@
-# SETUP — for the agent, not the human
+# SETUP (for the agent, not the human)
 
 You have been handed this file. The human owns a Surface Pro X (validated on SQ1;
 SQ2 untested) and wants Omarchy on it. Drive; they execute on the device.
@@ -10,7 +10,7 @@ SQ2 untested) and wants Omarchy on it. Drive; they execute on the device.
 3. **Know the lane.** You build every artifact you can from your side. The human
    performs every step that physically happens on the Surface: the Volume
    Up + Power boot ritual, the installer at the console, the first login. Once
-   the machine reboots, you have no access to it — do not pretend otherwise.
+   the machine reboots, you have no access to it; do not pretend otherwise.
 4. **Never erase anything.** The installer is a dry run by default, and the
    human types `ERASE <target>` themselves.
 5. **No diagnosis before evidence.** Ask for the installer report or

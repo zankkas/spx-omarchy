@@ -1,6 +1,6 @@
 # SPX Omarchy
 
-<!-- spx:gateway — persistent boot gateway. This skill is support-side; the gateway is not consumed by any fill step. -->
+<!-- spx:gateway: persistent boot gateway. This skill is support-side; the gateway is not consumed by any fill step. -->
 
 *Omarchy for the Surface Pro X.*
 

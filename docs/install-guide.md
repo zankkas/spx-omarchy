@@ -76,7 +76,7 @@ The manifests are fail-closed: a kit without them is rejected.
 
 ## 2. Build the console live USB
 
-You need a live environment whose kernel drives the Type Cover — or, for the
+You need a live environment whose kernel drives the Type Cover, or, for the
 rebuild path below, a live environment with a root console and a USB keyboard.
 
 The reliable recipe: take the upstream Omarchy aarch64 ISO and rebuild its
@@ -101,7 +101,7 @@ What the rebuilt ISO does on-device: the default GRUB entry lands at a root
 console on tty1 (no installer TUI); the original installer entry remains
 selectable in the menu. One honest caveat: the live session's kernel is the
 generic Omarchy aarch64 one, so **the Type Cover keyboard is dead in the
-live phase** — plug in a USB keyboard for that phase (the internal NVMe and
+live phase**; plug in a USB keyboard for that phase (the internal NVMe and
 USB WiFi dongle work fine), or clone a linux-surface-based live USB instead
 if you have one from a stage-1 install.
 

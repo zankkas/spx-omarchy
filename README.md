@@ -1,7 +1,7 @@
 # spx-omarchy: Omarchy on the Surface Pro X
 
 Scripted, reproducible **Omarchy (Hyprland + Wayland) for the Surface Pro X**
-(validated on SQ1; SQ2 untested — community reports welcome). An installer that
+(validated on SQ1; SQ2 untested, community reports welcome). An installer that
 stops rather than guesses, 55+ regression tests, and an agent skill that drives
 the whole path.
 
@@ -25,7 +25,7 @@ Paste this link into your agent:
 
 It clones the repo, reads the skill, and starts the preflight. You can also
 clone the repo, open your agent in that folder, and say **"spx, set up the
-machine"** — the boot gateway (`AGENTS.md`) loads the skill on the first turn.
+machine"**; the boot gateway (`AGENTS.md`) loads the skill on the first turn.
 
 Either way the agent builds everything it can from its side: device preflight
 (SQ1 vs SQ2, NVMe size), the recovery kit, the console live USB, and the exact
@@ -44,13 +44,13 @@ The full manual path, with the stage-1 detail and the gates, is in
 [`docs/install-guide.md`](docs/install-guide.md). The order:
 
 1. **Assemble the recovery kit** (one-time). Either capture it from a temporary
-   linux-surface install, or run `installer/spxo-prep` on any host — macOS,
-   Linux, WSL — which builds the exact kit from upstream sources in about ten
+   linux-surface install, or run `installer/spxo-prep` on any host (macOS,
+   Linux, or WSL), which builds the exact kit from upstream sources in about ten
    minutes.
 2. **Build the console live USB** (`installer/spxo-iso-rebuild`). It repacks the
    upstream Omarchy AArch64 ISO into a root console; because its live kernel is
    generic `linux-aarch64`, the Type Cover keyboard is dead during the live
-   phase — plug in an external USB keyboard (or use a `linux-surface`-based live
+   phase. Plug in an external USB keyboard (or use a `linux-surface`-based live
    USB from a stage-1 clone).
 3. **Plug in a USB WiFi dongle.** The internal WCN3990 radio does not probe on
    SQ1.
@@ -72,7 +72,7 @@ devices for testing; a missing boot artifact aborts the install instead of
 ## Updating
 
 The install pulls from one Omarchy channel, `stable` by default, and the
-`[omarchy]` repo must stay first in `pacman.conf` — a hyprland pin can abort the
+`[omarchy]` repo must stay first in `pacman.conf`, or a hyprland pin can abort the
 next upgrade if it is not.
 
 ```sh
@@ -93,15 +93,15 @@ installer targets x86-64, and the boot chain (kernel, devicetree, firmware,
 GRUB) needs Surface-specific pieces assembled by hand. A working install
 traditionally takes days of blind console debugging.
 
-The approach: keep the proven Surface boot path — `linux-surface` kernel, the
-`sc8180x-surface-pro-x` devicetree, QCOM firmware, GRUB `arm64-efi` with a
-`devicetree` line — and layer the Omarchy package stack on top via online
+The approach: keep the proven Surface boot path (`linux-surface` kernel, the
+`sc8180x-surface-pro-x` devicetree, QCOM firmware, and GRUB `arm64-efi` with a
+`devicetree` line) and layer the Omarchy package stack on top via online
 pacstrap from the Omarchy AArch64 repository plus Arch Linux ARM mirrors. The
 Omarchy `linux-aarch64` kernel and Limine boot path are deliberately not used;
 they do not work on SQ1.
 
 The result is an 8 GB Surface Pro X running a full Hyprland desktop with
-gigabytes of RAM to spare — fast enough for real work instead of choking under
+gigabytes of RAM to spare, fast enough for real work instead of choking under
 Windows 11.
 
 ## Verified on & hardware matrix
@@ -122,8 +122,8 @@ Windows 11.
 
 **Honest caveats.** LUKS is experimental: three fully verified LUKS installs on
 SQ1 produced a dark first boot, a firmware-class early-console wall. The
-supported posture is a plain install plus a **Surface UEFI supervisor password**
-— that protects the boot chain, not data-at-rest. Read
+supported posture is a plain install plus a **Surface UEFI supervisor password**,
+which protects the boot chain (though not data-at-rest). Read
 [`docs/known-issues.md`](docs/known-issues.md) before considering LUKS. Kits
 vary between devices, which is why the skill carries decision trees instead of
 one fixed script. The USB image is not hosted yet; the install guide documents
@@ -141,20 +141,20 @@ skill, so an agent can work them with you.
 This stands on other people's shoulders. Without each of these, the install is
 not possible:
 
-- **[linux-surface](https://github.com/linux-surface/linux-surface)** — the
+- **[linux-surface](https://github.com/linux-surface/linux-surface):** the
   foundation: the kernel, the `sc8180x-surface-pro-x` devicetree, the firmware
   packages, and most of the install knowledge for this device. If this project
   helped you, star or sponsor them; they are the reason a Surface Pro X runs
   Linux at all.
-- **[Omarchy](https://github.com/omacom/omarchy)** — the userland: package
+- **[Omarchy](https://github.com/omacom/omarchy):** the userland: package
   lists, runtime, AArch64 repository, and the `omarchy.n1x_recovery=1` boot flag
   that makes its ISO usable as a console install host.
-- **[Arch Linux ARM](https://archlinuxarm.org)** — the base AArch64 system and
+- **[Arch Linux ARM](https://archlinuxarm.org):** the base AArch64 system and
   `pacstrap`, via the Omarchy arm-mirror.
-- **[Hyprland](https://github.com/hyprwm/Hyprland)** — the desktop itself.
+- **[Hyprland](https://github.com/hyprwm/Hyprland):** the desktop itself.
 
-Boot-chain debugging specific to this device — the empty-DTB hang, the GRUB
-`devicetree` entry, SDDM and WiFi quirks — was worked out in this project's own
+Boot-chain debugging specific to this device (the empty-DTB hang, the GRUB
+`devicetree` entry, SDDM and WiFi quirks) was worked out in this project's own
 install sessions and is codified in `docs/known-issues.md` and the agent skill.
 
 ## License
