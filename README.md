@@ -1,8 +1,9 @@
 # spx-omarchy: Omarchy on the Surface Pro X
 
 Scripted, reproducible **Omarchy (Hyprland + Wayland) for the Surface Pro X**
-(SQ1/SQ2, ARM64). An installer that stops rather than guesses, 55 regression
-tests, and an agent skill that drives the whole path.
+(validated on SQ2; SQ1 untested — community reports welcome). An installer that
+stops rather than guesses, 55+ regression tests, and an agent skill that drives
+the whole path.
 
 ## The short version
 
@@ -46,8 +47,11 @@ The full manual path, with the stage-1 detail and the gates, is in
    linux-surface install, or run `installer/spxo-prep` on any host — macOS,
    Linux, WSL — which builds the exact kit from upstream sources in about ten
    minutes.
-2. **Build the console live USB.** It must be linux-surface-based: the Type Cover
-   keyboard does not work in a generic Omarchy live session.
+2. **Build the console live USB** (`installer/spxo-iso-rebuild`). It repacks the
+   upstream Omarchy AArch64 ISO into a root console; because its live kernel is
+   generic `linux-aarch64`, the Type Cover keyboard is dead during the live
+   phase — plug in an external USB keyboard (or use a `linux-surface`-based live
+   USB from a stage-1 clone).
 3. **Plug in a USB WiFi dongle.** The internal WCN3990 radio does not probe on
    SQ2.
 4. **Run the installer** from the live USB, as root:
@@ -97,18 +101,21 @@ Omarchy `linux-aarch64` kernel and Limine boot path are deliberately not used;
 they do not work on SQ2.
 
 The point is not rescuing a machine Microsoft dropped. It runs a full Hyprland
-desktop in a fraction of that memory, and a local LLM — unthinkable under
-Windows 11 on this hardware.
+desktop while freeing several gigabytes of memory on an 8 GB machine — room
+Windows 11 never left.
 
-## Verified on
+## Verified on & hardware matrix
 
-- Surface Pro X **SQ2**, linux-surface 6.18.3-1-surface+ (aarch64), Omarchy
-  stable/aarch64 repository + arm-mirror (Arch Linux ARM), GRUB arm64-efi. In
-  daily service.
-- **55 regression tests.** They run the installer's logic against real
-  assertions, so a regression shows up as a failure rather than a bad install.
-  They run on a host with `bash` and `pacman-conf` (the channel-reader test
-  needs the latter; macOS lacks it).
+| Variant / Component | Status | Notes |
+|---|---|---|
+| **Surface Pro X SQ2** | Validated (daily service) | `linux-surface` 6.18.3-1-surface+ (aarch64), GRUB `arm64-efi`, plain ext4 install + UEFI supervisor password |
+| **Surface Pro X SQ1** | Untested | Community reports welcome via [`CONTRIBUTING.md`](CONTRIBUTING.md) |
+| **Internal WiFi (WCN3990)** | Unsupported on SQ2 | Use a USB WiFi dongle (`rtl8xxxu` 5 GHz recommended) |
+| **LUKS full-disk encryption** | Experimental / blocked | Three verified SQ2 installs produced a dark first boot (`docs/known-issues.md`) |
+
+- **Regression tests:** `python3 -m unittest discover -s tests -v` runs the
+  installer's logic against real assertions (Arch Linux CI runs with real
+  `pacman-conf`; macOS uses a stub for the channel-reader test).
 - Repository URLs verified live (2026-11-02):
   `pkgs.omarchy.org/{stable,rc,edge}/aarch64` and `arm-mirror.omarchy.org` (all
   unsigned DBs; the installer sets `SigLevel = Never` for exactly these).

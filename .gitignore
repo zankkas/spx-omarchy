@@ -1,6 +1,8 @@
 # editor/OS noise
 *.swp
 .DS_Store
+__pycache__/
+*.pyc
 
 # local build artifacts
 *.iso

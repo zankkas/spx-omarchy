@@ -44,6 +44,11 @@ channel=$(printf '%s\n' "$server" | sed -n 's#.*pkgs\.omarchy\.org/\([a-z]*\)/.*
 version=$(pacman -Q omarchy 2>/dev/null | awk '{print $2}')
 [ -n "$version" ] || version="not-installed"
 
+if ! command -v pacman-conf >/dev/null 2>&1; then
+  echo "spxo-channel: pacman-conf is missing (install pacman / run on Arch Linux)" >&2
+  exit 1
+fi
+
 first_repo=$(pacman-conf --config "$CONF" --repo-list 2>/dev/null | head -1)
 
 echo "$channel (omarchy $version, server $server, first repo: ${first_repo:-unknown})"

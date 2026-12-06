@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Regression tests for the Surface Pro X Omarchy installer.
 
-Usage: python3 test_spx_omarchy_install.py <path-to-spx-omarchy-install>
+Usage: python3 -m unittest discover -s tests -v
+(or pass a custom installer path via SPXO_INSTALLER=... or as argv[1])
 """
 from __future__ import annotations
 
@@ -16,7 +17,13 @@ import tempfile
 import unittest
 
 
-SOURCE = Path(sys.argv[1]).resolve()
+_DEFAULT_SOURCE = Path(__file__).resolve().parent.parent / "installer" / "spx-omarchy-install"
+if os.environ.get("SPXO_INSTALLER"):
+    SOURCE = Path(os.environ["SPXO_INSTALLER"]).resolve()
+elif len(sys.argv) > 1 and not sys.argv[1].startswith("-") and Path(sys.argv[1]).is_file():
+    SOURCE = Path(sys.argv[1]).resolve()
+else:
+    SOURCE = _DEFAULT_SOURCE
 SOURCE_TEXT = SOURCE.read_text(encoding="utf-8")
 
 
@@ -546,14 +553,39 @@ class UpdatePathTests(unittest.TestCase):
     def test_channel_reader_reports_from_pacman_conf_not_mirrorlist(self):
         reader = SOURCE.parent / "spxo-channel"
         conf = self._fixture("[omarchy]\nServer = https://pkgs.omarchy.org/stable/aarch64\n\n")
+        fake_bin = None
+        env = dict(os.environ)
+        if not shutil.which("pacman-conf"):
+            fake_bin = Path(tempfile.mkdtemp())
+            stub = fake_bin / "pacman-conf"
+            stub.write_text("#!/usr/bin/env bash\necho omarchy\n", encoding="utf-8")
+            stub.chmod(0o755)
+            env["PATH"] = f"{fake_bin}:{env.get('PATH', '')}"
         try:
             out = subprocess.run(
                 ["bash", str(reader), "--pacman-conf", str(conf)],
+                env=env,
                 capture_output=True, text=True, timeout=60,
             )
             self.assertEqual(out.returncode, 0, out.stderr)
             self.assertIn("stable (omarchy", out.stdout)
             self.assertIn("first repo: omarchy", out.stdout)
+        finally:
+            conf.unlink()
+            if fake_bin is not None:
+                shutil.rmtree(fake_bin)
+
+    def test_channel_reader_reports_missing_pacman_conf_cleanly(self):
+        reader = SOURCE.parent / "spxo-channel"
+        conf = self._fixture("[omarchy]\nServer = https://pkgs.omarchy.org/stable/aarch64\n\n")
+        try:
+            out = subprocess.run(
+                ["bash", str(reader), "--pacman-conf", str(conf)],
+                env={"PATH": "/usr/bin:/bin"},
+                capture_output=True, text=True, timeout=60,
+            )
+            self.assertEqual(out.returncode, 1)
+            self.assertIn("pacman-conf is missing", out.stderr)
         finally:
             conf.unlink()
 

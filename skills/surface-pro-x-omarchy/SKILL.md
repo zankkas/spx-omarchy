@@ -49,9 +49,9 @@ is the operational flow.
 
 ### Phase A — agent side (do all of this yourself)
 
-A1. **Preflight with the user:** confirm device model (SQ1 vs SQ2: SQ2 =
-    Surface Pro X 2020/WiFi+LTE, model 1876+ with SQ2 sticker), NVMe size,
-    and that they accept an ERASE-level install.
+A1. **Preflight with the user:** confirm device model (SQ2 validated; SQ1
+    untested — note any differences carefully), NVMe size, and that they
+    accept an ERASE-level install.
 
 A2. **Build the recovery kit** (`installer/spxo-prep`, on your host):
     produces `kit/packages/` (linux-surface kernel + headers, both Surface
